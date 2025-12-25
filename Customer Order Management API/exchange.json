@@ -1,0 +1,40 @@
+{
+  "main": "customer-order-management-api.raml",
+  "name": "Customer Order Management API",
+  "classifier": "raml",
+  "tags": [],
+  "descriptorVersion": "1.0.0",
+  "groupId": "8ec6a5d9-e49c-4c1a-8933-771fb9307202",
+  "assetId": "customer-order-management-api",
+  "version": "1.0.0",
+  "dependencies": [
+    {
+      "groupId": "8ec6a5d9-e49c-4c1a-8933-771fb9307202",
+      "assetId": "orderobject",
+      "version": "1.0.0",
+      "packaging": "zip"
+    },
+    {
+      "groupId": "8ec6a5d9-e49c-4c1a-8933-771fb9307202",
+      "assetId": "errorresponses",
+      "version": "1.0.1",
+      "packaging": "zip"
+    },
+    {
+      "groupId": "8ec6a5d9-e49c-4c1a-8933-771fb9307202",
+      "assetId": "orderstatusupdate",
+      "version": "1.0.0",
+      "packaging": "zip"
+    },
+    {
+      "groupId": "8ec6a5d9-e49c-4c1a-8933-771fb9307202",
+      "assetId": "customerorderlibrary",
+      "version": "1.0.0",
+      "classifier": "raml",
+      "packaging": "zip"
+    }
+  ],
+  "organizationId": "8ec6a5d9-e49c-4c1a-8933-771fb9307202",
+  "apiVersion": "v1",
+  "originalFormatVersion": "1.0"
+}

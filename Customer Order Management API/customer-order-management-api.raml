@@ -1,0 +1,72 @@
+#%RAML 1.0
+title: Customer Order Management API
+
+uses:
+  cusOrLib: /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/customerorderlibrary/1.0.0/customerorderlibrary.raml
+types:
+  orderStatus: !include /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/orderstatusupdate/1.0.0/orderstatusupdate.raml
+  customer: cusOrLib.customerOrder
+traits:
+  errorResponses: !include /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/errorresponses/1.0.1/errorresponses.raml
+/orders:
+  get:
+    description: get all order details
+    queryParameters:
+      customerId?: string
+      status?: string
+      fromDate?: date-only
+      toDate?: date-only
+      limit: 
+        type: integer
+        default: 10
+      offset:
+        type: integer
+        default: 0
+    responses:
+      200:
+        body:
+          application/json:
+            # type:[{"orderId": string, customer}]
+            example: !include /orderList.json
+  post:
+    is: [errorResponses]
+    body:
+      application/json:
+        type: customer
+    responses:
+      201:
+        body:
+          application/json:
+            example: 
+              {
+                "message": "Order Created Successfully"
+              }
+  
+  /{orderId}:
+    uriParameters:
+      orderId:
+        type: string
+        required: true
+    get:
+      is: [errorResponses]
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include /orderDetails.json
+    /status:
+      put:
+        is: [errorResponses]
+        body:
+          application/json:
+            type: orderStatus
+        responses:
+          200:
+            body:
+              application/json:
+                example:
+                  {
+                    "message":"Status updated successfully" 
+                  }
+            
+         

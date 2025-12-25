@@ -1,0 +1,23 @@
+#%RAML 1.0 Library
+usage:
+types:
+  productDetails:
+    type: object
+    properties:
+      productId: string
+      quantity: integer
+      price: number
+  customerOrder:
+    type: object
+    properties:
+      customerId: 
+        type: string
+        required: true
+      items:
+        type: array
+        required: true
+        items: productDetails
+      totalAmount: number
+      orderDate: datetime
+    example: !include customerDetails.json
+      

@@ -1,0 +1,22 @@
+{
+  "orderId": "ORD-5001",
+  "customerId": "CUST-1001",
+  "status": "CONFIRMED",
+  "items": [
+    {
+      "productId": "PROD-101",
+      "productName": "Wireless Mouse",
+      "quantity": 2,
+      "price": 799.50
+    },
+    {
+      "productId": "PROD-202",
+      "productName": "Keyboard",
+      "quantity": 1,
+      "price": 1299.00
+    }
+  ],
+  "totalAmount": 2898.00,
+  "orderDate": "2025-01-15T11:45:00Z",
+  "currency": "INR"
+}
