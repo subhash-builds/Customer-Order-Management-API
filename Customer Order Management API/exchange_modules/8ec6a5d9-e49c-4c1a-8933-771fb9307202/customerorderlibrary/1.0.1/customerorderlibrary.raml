@@ -20,4 +20,21 @@ types:
       totalAmount: number
       orderDate: datetime
     example: !include customerDetails.json
+
+securitySchemes:
+  clientIdEnforce:
+    type: Pass Through
+    describedBy:
+      headers:
+        client_id: 
+          type: string
+          required: true
+        client_secret:
+          type: string
+          required: true
+      responses:
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
       

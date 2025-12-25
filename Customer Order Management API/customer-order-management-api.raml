@@ -1,13 +1,16 @@
 #%RAML 1.0
 title: Customer Order Management API
-
+protocols: [HTTPS]
 uses:
-  cusOrLib: /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/customerorderlibrary/1.0.0/customerorderlibrary.raml
+  cusOrLib: /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/customerorderlibrary/1.0.1/customerorderlibrary.raml
 types:
   orderStatus: !include /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/orderstatusupdate/1.0.0/orderstatusupdate.raml
   customer: cusOrLib.customerOrder
 traits:
   errorResponses: !include /exchange_modules/8ec6a5d9-e49c-4c1a-8933-771fb9307202/errorresponses/1.0.1/errorresponses.raml
+
+securedBy: [cusOrLib.clientIdEnforce]
+
 /orders:
   get:
     description: get all order details
